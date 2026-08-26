@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RecoveryPilot — a synthetic, test-mode recovery operations demo for the Razorpay AI Revenue Recovery track."
+    />
+    <title>RecoveryPilot · Recovery operations</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="RecoveryPilot navigation">
+        <a class="brand" href="#overview" aria-label="RecoveryPilot home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>Recovery<span>Pilot</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button class="nav-item is-active" data-view="overview" type="button">
+            <span class="nav-icon" aria-hidden="true">◫</span> Overview
+          </button>
+          <button class="nav-item" data-view="queue" type="button">
+            <span class="nav-icon" aria-hidden="true">≡</span> Recovery queue
+            <span id="queue-count" class="nav-count">0</span>
+          </button>
+          <button class="nav-item" data-view="agent" type="button">
+            <span class="nav-icon" aria-hidden="true">◌</span> Agent control loop
+          </button>
+          <button class="nav-item" data-view="report" type="button">
+            <span class="nav-icon" aria-hidden="true">▤</span> Batch report
+          </button>
+        </nav>
+
+        <section class="policy-card" aria-labelledby="policy-title">
+          <div class="eyebrow">POLICY HEALTH</div>
+          <strong id="policy-title"><span class="status-dot good"></span>4 guardrails active</strong>
+          <p>Every recommendation has a retry, risk, approval, or contact boundary.</p>
+          <button class="link-button" data-action="show-policy" type="button">View recovery policy →</button>
+        </section>
+
+        <p id="sidebar-integration-disclosure" class="sidebar-disclosure">Synthetic data<br />Demo fallback · no test keys</p>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" data-action="toggle-menu" type="button" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumbs"><span class="dot-grid" aria-hidden="true">⠿</span> Aster &amp; Co. <span>/</span> August recovery batch</div>
+          <div class="topbar-right">
+            <span id="integration-chip" class="test-chip is-demo" title="No Razorpay test keys are configured yet"><span id="integration-dot" class="status-dot"></span><span id="integration-label">Demo mode</span></span>
+            <button class="avatar" type="button" aria-label="Merchant account">AC</button>
+          </div>
+        </header>
+
+        <div id="app" class="page-region" tabindex="-1"></div>
+      </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

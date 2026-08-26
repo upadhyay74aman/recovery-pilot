@@ -1,0 +1,12 @@
+{
+  "name": "recovery-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A dependency-free RecoveryPilot demo for the Razorpay AI Revenue Recovery track.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check server.mjs && node --check server/recoveryLedger.mjs && node --check src/main.js && node --check src/data/recoveryData.js && node --check src/lib/recoveryEngine.js && node --check src/lib/recoveryIntelligence.js && node --check src/lib/batchEvaluation.js && node scripts/validate.mjs && node scripts/validate-intelligence.mjs && node scripts/validate-webhook.mjs && node scripts/evaluate-batch.mjs",
+    "test:server": "node scripts/test-server.mjs"
+  }
+}
